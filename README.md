@@ -12,6 +12,8 @@ Scripts for adapting a thermal person detector to a new site from unlabelled foo
 - `code/b11_*`: label-free variants and checkpoint selection.
 - `code/b12_*`, `b14_*`, `b16_*`: other source detectors, MOTChallenge, Cityscapes to Foggy Cityscapes.
 - `code/b7_setup.sh`: YOLO26n source model and the RT-SFOD environment.
+- `code/b18_rcguard.py`, `b18b_margin.py`: risk-controlled guard (bootstrap tests) and fixed-margin rules on the cached per-epoch predictions.
+- `code/b19_fewshot.py`: baselines that train on the labelled frames (fine-tuning the source detector; self-training with the frames added).
 
 ## Setup
 - Python with Ultralytics 8.4, SAHI 0.12 and NumPy 2; detectron2 0.6 for the SF-UT scripts.
@@ -34,6 +36,7 @@ Each script lists its steps and arguments in its docstring.
 4. RT-SFOD: `b7_setup.sh`, `b7_prep.py`, `b7_train.py`, `b7_epochs.py`, `b7_policy.py`.
 5. SF-YOLO and SF-UT: `b10_sfyolo.py` and `b10_sfut.py` with the steps `source`, `adapt`, `cache`, `policy` (SF-YOLO also `tam`; SF-UT also `prep`).
 6. Other settings: `b10_ext_build.py` then `b10_ext_pipeline.py prep|train|epochs|policy`; `b12_sources.py prep|train|epochs|policy`; `b14_mot_build.py` then `b14_mot.py`; `b16_cityscapes.py`.
+7. Risk control and few-label baselines: `b18_rcguard.py`, `b18b_margin.py`, then `b19_fewshot.py prep`, `train <n>`, `eval`.
 
 ## Data
 Not included. Public sets (CAMEL, BIRDSAI, MOTChallenge, Cityscapes) come from their authors under their licences; the rural recordings are on Zenodo, https://doi.org/10.5281/zenodo.22744783.
