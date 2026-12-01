@@ -5,7 +5,7 @@ draws(sid, s, 10, "random", nv)[0], so the guard can be compared on the same fra
         if the frames contain no person, theta0 is kept, as the guard does
   stl   the self-training student (COCO YOLOv8n on the tau = 0.55 pseudo-labels of the pool, 50 epochs, batch 16, final
         epoch) with the ten labelled frames added to the pool, each repeated ten times
-Test AP50 with the matcher of b9_policy.py; the guard, the paired-test guard and theta0 on the same draw come from
+Test AP50 with the matcher of b9_policy.py; the guard, the bootstrap-filtered guard (paired, alpha = 0.1) and theta0 on the same draw come from
 results/b18_rcguard.json. Usage: b19_fewshot.py prep | train <n_parallel> | eval; writes results/b19_fewshot.json."""
 import os, sys, glob, json, pickle, time, subprocess
 import numpy as np

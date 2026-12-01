@@ -1,12 +1,13 @@
-"""Risk-controlled few-label guard. The guard deploys the candidate (theta0 or a student checkpoint) with the best AP50 on
-n labelled validation frames. Two rules add a test before a student replaces theta0:
+"""Bootstrap filter for the few-label guard. The guard deploys the candidate (theta0 or a student checkpoint) with the best
+AP50 on n labelled validation frames. Two filters decide whether a student may replace theta0 (empirical rules without a
+guaranteed error rate):
   paired  B = 1000 bootstrap resamples of the n frames; gain_b = AP50(chosen) - AP50(theta0) on resample b; the chosen
           student is deployed only if the alpha-quantile of gain_b is above 0
   oob     selection-aware: for each of B = 200 resamples, the selection is rerun on the resample and the gain of its
           winner over theta0 is measured on the frames left out of it; the full-sample winner is deployed only if the
           alpha-quantile of these gains is above 0
 Resamples without a person (paired) or without a person among the left-out frames (oob) are skipped; with fewer than
-20 usable resamples theta0 is kept. alpha = 0.1 is the default; 0.05, 0.2 and 0.3 trace the trade-off.
+20 usable resamples theta0 is kept. alpha (a quantile setting) = 0.1 is the default; 0.05, 0.2 and 0.3 trace the trade-off.
 Candidates: theta0 and the 50 epochs of the main trajectory (M); for the 23 recordings also the four trajectories (ALL,
 paired rule). Labelled frames: the 50 random draws of b9_policy.py (n = 5, 10, 20 for the 23 recordings, n = 10 elsewhere).
 Settings: the 23 recordings (cache/b9); other source detectors (cache/b12: v8s, coco, v8m); CAMEL and BIRDSAI (cache/ext);
