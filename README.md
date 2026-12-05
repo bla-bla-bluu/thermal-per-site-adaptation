@@ -19,6 +19,11 @@ Scripts for adapting a thermal person detector to a new site from unlabelled foo
 - `code/b22_fewlabel_all.py`: the few-label methods in every setting (other source detectors, external thermal sets, MOTChallenge, Cityscapes).
 - `code/b23_newsets.py`: OSU Thermal Pedestrian, BU-TIV and a peri-urban set in the external protocol, and their self-training runs.
 - `code/b24_fewlabel_checks.py`: head-only fine-tuning in every setting and fine-tuning on further draws of the labelled frames.
+- `code/b25_flix.py`: FLIX, few-label fine-tuning with a cross-fitted interpolation check, in every setting.
+- `code/b26_qual.py`: detections for the qualitative and failure figures, by fixed rules.
+- `code/b27_flix2.py`, `flix2_rules.py`, `dev_compare.py`: interpolation rules compared on the gap window of every recording (the window no method uses).
+- `code/b28_select.py`, `select_rules_gap.py`: where to label ten frames (spread and busy rules), fine-tuning on them, and their comparison with random frames on the gap and test windows.
+- `code/b29_spreadflix.py`, `b30_checks.py`: the cross-fitted interpolation check on the spread frames, stability of the check under repeated splits, and the fine-tuning trajectory.
 - `code/gpu_gate.py`: starts a training run only when the GPU has enough free memory, one launch at a time across schedulers.
 
 ## Setup
@@ -49,6 +54,9 @@ Each script lists its steps and arguments in its docstring.
 9. Further thermal sets: `b23_newsets.py build periurban osu butiv`, then `b23_newsets.py pipeline <n>` and `b18_rcguard.py`.
 10. Few-label methods in every setting: `b22_fewlabel_all.py prep`, `run <n>`, `eval`.
 11. Head-only fine-tuning and further draws: `b24_fewlabel_checks.py prep`, `run <n>`, `eval`.
+12. FLIX: `b25_flix.py person`, `prep`, `run <n>`, `eval`; then `b27_flix2.py dev <worker> <n>` and `merge`, and `flix2_rules.py`.
+13. Where to label: `b28_select.py prep`, `run <n>`, `eval gap`, `eval test`; `select_rules_gap.py gap|test`.
+14. FLIX on the spread frames and checks: `b29_spreadflix.py`, `b30_checks.py` (each `prep`, `run <n>`, `eval`); figures: `b26_qual.py`.
 
 ## Data
 Not included. Public sets (CAMEL, BIRDSAI, OSU Thermal Pedestrian, BU-TIV, MOTChallenge, Cityscapes) come from their authors under their licences; the rural recordings are on Zenodo, https://doi.org/10.5281/zenodo.22744783.
